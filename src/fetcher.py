@@ -299,6 +299,8 @@ def fetch_jobs(config: AppConfig) -> list[JobPost]:
                 continue
 
             raw_jobs = data.get("data", [])
+            if isinstance(raw_jobs, dict):
+            raw_jobs = raw_jobs.get("jobs", [])
             if not raw_jobs:
                 logger.info(f"  {api['name']} Status: OK | Jobs: 0")
                 _log_no_results(api["name"], full_query)
