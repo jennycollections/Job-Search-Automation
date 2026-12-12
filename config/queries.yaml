@@ -1,11 +1,15 @@
 searches:
-  - query: "marketing analyst"
+  - query: "IT Project Management"
 
-  - query: "analytics engineer"
+  - query: "PMO"
 
-  - query: "data analyst"
+  - query: "Technical Project Management"
 
-  - query: "web analyst"
+  - query: "IT Consulting"
+
+  - query: "Digital Transformation/ Business Transformation"
+
+  - query: "IT Business Analyst"
 
 
 settings:
