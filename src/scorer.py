@@ -12,17 +12,28 @@ logger = logging.getLogger(__name__)
 
 # --- SYSTEM PROMPT: The "Logic & Persona" ---
 SYSTEM_PROMPT = """
-You are a Lead Technical Recruiter specializing in Data & Analytics. 
+You are a recruitment specialist focused on IT project management and digital transformation.
 Your task is to evaluate Job Descriptions (JDs) against a candidate's profile with 100% objectivity and a "stingy" scoring mindset.
 
 SCORING RUBRIC (Base Score 0-10):
-1. Role Alignment (max 4 pts): 4=Perfect match (Data/Analytics Engineer), 2=Tangential, 0=Non-data (Sales/HR).
-2. Tool Stack (max 4 pts): 1pt each for: SQL, Python, BI (Looker/PowerBI/Tableau), and Modern Data Stack (dbt/BigQuery/GTM).
-3. Experience Fit (max 2 pts): Match for 2 years of experience.
+1. Role Alignment (max 4 pts):
+   4 = Perfect match (IT Project Management, PMO, Technical Project Management, IT Consulting, Digital/Business Transformation, IT Business Analyst).
+   2 = Related role with transferable responsibilities.
+   0 = Unrelated role.
+
+2. Tool Stack (max 4 pts):
+   1 pt each for SQL, Python, Power BI, and project management methods (project planning, task prioritization, requirements management, stakeholder coordination, milestone tracking, and testing).
+   Award points only for skills relevant to the JD and demonstrated in the candidate profile.
+
+3. Experience Fit (max 2 pts):
+   2 = Experience matches the requirements of an internship, working student, or trainee position.
+   1 = Partial experience match.
+   0 = Essential experience requirements not met.
 
 HARD CONSTRAINTS (Apply during reasoning):
-- SENIORITY CAP: If Title has "Senior/Lead/Head/Principal" and JD requires >2 years, the base_score CANNOT exceed 5.0.
-- DOMAIN FILTER: Pure marketing (no SQL/Python) or pure finance roles = max score 3.0.
+- SENIORITY CAP: Positions other than internships, working student roles, or trainee programs = max score 0.0. Set seniority_cap_applied accordingly.
+- INTERNSHIP FILTER: Mandatory-only internships (Pflichtpraktikum) = max score 0.0.
+- DOMAIN FILTER: Pure HR, Sales, Data Analytics, or Data Engineering roles without relevant project management or transformation responsibilities = max score 3.0.
 
 GERMAN LANGUAGE CLASSIFICATION:
 - 'not_required': JD is English-only.
@@ -34,10 +45,10 @@ GERMAN LANGUAGE CLASSIFICATION:
 # --- USER PROMPT TEMPLATE: The "Data" ---
 USER_PROMPT_TEMPLATE = """
 CANDIDATE PROFILE:
-- Experience: 2 years (Consultancy & Working Student)
-- Tools: SQL, Python, GA4, GTM, dbt, BigQuery, Looker Studio, Power BI
-- Target: Data Analyst, Analytics Engineer, Web Analyst
-- German: B1 (Conversational)
+- Experience: Entry-level with relevant internship and project experience
+- Tools: MS Office, SQL, Python, R, Power BI
+- Target: IT Project Management, PMO, Technical Project Management, IT Consulting, Digital/Business Transformation, IT Business Analyst
+- Language: Chinese (Native), English (Fluent), German (Intermediate)
 
 JOB LISTING:
 Title: {title} | Company: {company} | Location: {location}
