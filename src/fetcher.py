@@ -40,7 +40,7 @@ class JobPost:
     source: str
 
 
-JSEARCH_URL = "https://jsearch.p.rapidapi.com/search"
+JSEARCH_URL = "https://jsearch.p.rapidapi.com/search-v2"
 REQUEST_DELAY_SECONDS = 4.0  # polite gap between requests — JSearch throttles fast bursts
 
 # Requirements section headers — English and German
